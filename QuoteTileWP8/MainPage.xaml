@@ -1,0 +1,202 @@
+﻿<Page
+    x:Class="QuoteTileWP8.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:QuoteTileWP8"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FF1B4A7D" Offset="0.0"/>
+            <GradientStop Color="#FF0A1A2B" Offset="1.0"/>
+        </LinearGradientBrush>
+    </Page.Background>
+
+    <Grid>
+
+        <Pivot x:Name="MainPivot" Title="quotes">
+
+            <PivotItem Header="today">
+                <Grid>
+
+                    <ScrollViewer>
+
+                        <StackPanel VerticalAlignment="Center" Margin="20">
+
+                            <TextBlock x:Name="QuoteText"
+                           Text="Loading..."
+                           FontSize="28"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"/>
+
+                            <TextBlock x:Name="AuthorText"
+                           Text=""
+                           FontSize="18"
+                           Margin="0,20,0,0"
+                           HorizontalAlignment="Center"
+                           Opacity="0.7"/>
+
+                            <Button Content="refresh"
+                        Click="RefreshQuote_Click"
+                        Margin="0,30,0,0"/>
+
+                            <Button Content="save to favorites"
+                        Click="SaveFavorite_Click"
+                        Margin="0,10,0,0"/>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+            </PivotItem>
+
+            <PivotItem Header="favorites">
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Your Favorites"
+                   FontSize="28"
+                   Margin="10"
+                   FontWeight="Light"/>
+
+                    <ListView x:Name="FavoritesList"
+                  Grid.Row="1"
+                  IsItemClickEnabled="True"
+                  ItemClick="FavoritesList_ItemClick">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border Background="#22000000"
+                            CornerRadius="12"
+                            Margin="10,0,10,12"
+                            Padding="15">
+
+                                    <StackPanel>
+
+                                        <TextBlock Text="{Binding content}"
+               FontSize="22"
+               TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding author}"
+               FontSize="16"
+               Opacity="0.6"/>
+
+                                        <!-- ACTION BUTTONS -->
+                                        <StackPanel Orientation="Horizontal">
+
+                                            <Button Content="Delete"
+                Click="DeleteFavorite_Click"
+                Tag="{Binding}" />
+
+                                        </StackPanel>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+
+                </Grid>
+            </PivotItem>
+
+            <PivotItem Header="about">
+
+                <ScrollViewer>
+
+                    <Grid Margin="24">
+
+                        <StackPanel>
+
+                            <!-- HEADER -->
+                            <StackPanel>
+
+                                <Image Source="Assets/Logo.scale-100.png"
+                           HorizontalAlignment="Left"
+                           Width="110"
+                           Height="110"
+                           Margin="0,10,0,16"
+                           Opacity="0.95"/>
+
+                                <TextBlock Text="QuoteTile"
+                               FontSize="40"
+                               FontWeight="Light"
+                               Opacity="0.9"/>
+
+                                <TextBlock Text="Version 1.0.26123.0"
+                               FontSize="18"
+                               FontWeight="Light"
+                               Opacity="0.6"
+                               Margin="0,6,0,0"/>
+
+                            </StackPanel>
+
+                            <!-- divider -->
+                            <Rectangle Height="1"
+                           Margin="0,24,0,24"
+                           Fill="#22FFFFFF"/>
+
+                            <!-- DESCRIPTION -->
+                            <TextBlock FontSize="20"
+                           FontWeight="Light"
+                           LineHeight="28"
+                           Opacity="0.85"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,16"
+                           Text="QuoteTile is a simple app that shows inspiring quotes. Refresh quotes anytime you like. Save your favorites and build your personal collection." />
+
+                            <TextBlock FontSize="18"
+                           FontWeight="Light"
+                           LineHeight="26"
+                           Opacity="0.65"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,20"
+                           Text="Quotes are powered by the open Quotable API." />
+
+                            <!-- CREDITS -->
+                            <TextBlock Text="CREDITS"
+                           FontSize="18"
+                           FontWeight="Light"
+                           Opacity="0.6"
+                           Margin="0,0,0,8"/>
+
+                            <TextBlock Text="Made by Andrew Simson (AndrewTheGeek)"
+                           FontSize="17"
+                           FontWeight="Light"
+                           Opacity="0.6"
+                           Margin="0,0,0,12"/>
+
+                            <!-- LINKS -->
+                            <TextBlock Text="Discord: orchestra_scores"
+                           FontSize="16"
+                           FontWeight="Light"
+                           Opacity="0.55"
+                           Margin="0,0,0,4"/>
+
+                            <TextBlock Text="GitHub: rdcubing"
+                           FontSize="16"
+                           FontWeight="Light"
+                           Opacity="0.55"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </ScrollViewer>
+
+            </PivotItem>
+
+        </Pivot>
+
+    </Grid>
+</Page>
